@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python 0003 · if, for and while</title>
+<meta name="claude:search" content="A short lesson for a Dart developer on Python control flow: if/elif/else, for with range, while, break and continue, and why indentation matters. Side-by-side Dart and Python code, measured output, a step-by-step stepper, and a multiple-choice quiz. Third lesson of a Python backend course.">
+<style>
+  :root{--bg:#fafaf7;--fg:#1d1d1b;--mut:#6b6b66;--card:#fff;--line:#e3e1d8;--acc:#0b5d63;--ok:#1e7a45;--bad:#b3261e;--hl:#fff3b0}
+  @media(prefers-color-scheme:dark){:root{--bg:#161614;--fg:#ecebe4;--mut:#9a9990;--card:#1f1f1c;--line:#34332e;--acc:#6fd0d8;--ok:#5fcf8a;--bad:#ff8a80;--hl:#4a4310}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 18px 80px}
+  h1{font-size:28px;line-height:1.2;margin:.2em 0}
+  h2{font-size:21px;margin:1.8em 0 .4em}
+  .meta,.src{color:var(--mut);font-size:13px}
+  .win{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);padding:10px 14px;border-radius:8px;margin:16px 0}
+  code,pre{font:14px/1.5 ui-monospace,Menlo,monospace}
+  pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;margin:8px 0}
+  code{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+  pre code{border:0;padding:0;background:none}
+  a{color:var(--acc)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:620px){.two{grid-template-columns:1fr}}
+  .two b{font-size:13px;color:var(--mut)}
+  table{border-collapse:collapse;width:100%;font-size:15px}
+  td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  .stepper{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px}
+  .sl{display:block;white-space:pre;font:13px/1.6 ui-monospace,Menlo,monospace;padding:1px 8px;border-left:3px solid transparent}
+  .sl.on{background:var(--hl);border-left-color:var(--acc)}
+  .mem{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;min-height:64px}
+  .obj{border:2px solid var(--acc);border-radius:6px;padding:4px 10px;font:13px ui-monospace,Menlo,monospace;background:var(--bg)}
+  .obj small{display:block;color:var(--mut);font-size:11px}
+  .names{font:13px ui-monospace,Menlo,monospace;color:var(--acc);margin-bottom:2px}
+  .out{margin-top:8px;background:#111;color:#9f9;border-radius:6px;padding:6px 10px;font:13px/1.5 ui-monospace,Menlo,monospace;min-height:34px;white-space:pre}
+  .say{font-size:14px;color:var(--mut);margin:6px 0;min-height:42px}
+  button.b{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer;margin-right:6px}
+  button.b:disabled{opacity:.4}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:12px 0}
+  .q p{margin:.2em 0 .6em;font-weight:600}
+  .opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:6px 0;font:inherit;font-size:15px;cursor:pointer}
+  .opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--bg))}
+  .opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--bg))}
+  .why{display:none;font-size:14px;color:var(--mut);margin-top:6px}
+  .q.done .why{display:block}
+  #score{font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<div class="meta">Python lesson 0003 · Stage 1 Python language · about 15 minutes</div>
+<h1>if, for and while</h1>
+<p>Same ideas as Dart. The big difference: Python uses a colon and indentation, not braces.</p>
+<div class="win"><b>Today's win:</b> you can write a branch and two kinds of loop in Python, and predict what they print.</div>
+
+<h2>1 · Indentation is the braces</h2>
+<div class="two">
+<div><b>Dart</b><pre><code>if (score >= 5) {
+  print('pass');
+} else {
+  print('retry');
+}</code></pre></div>
+<div><b>Python</b><pre><code>if score >= 5:
+    print("pass")
+else:
+    print("retry")</code></pre></div>
+</div>
+<p>No parentheses, no braces. A colon opens a block. The lines inside the block are indented (4 spaces is the usual choice, our judgment). When the indent ends, the block ends.</p>
+<pre><code>if True:
+print("x")
+IndentationError: expected an indented block after 'if' statement on line 1</code></pre>
+<p class="src">Error measured with Python 3.12.7. Writing Dart braces by habit (<code>if 1 > 0 {</code>) gives <code>SyntaxError: '{' was never closed</code> (measured).</p>
+
+<h2>2 · if, elif, else</h2>
+<pre><code>score = 7
+if score >= 9:
+    print("great")
+elif score >= 5:
+    print("pass")      # this one runs
+else:
+    print("retry")</code></pre>
+<p><code>elif</code> is short for "else if" (tutorial). Python checks top to bottom and runs the first branch that is true. Printed: <code>pass</code> (measured).</p>
+<p>Truthiness: <code>0</code>, <code>""</code> and <code>[]</code> count as false in an <code>if</code>. <code>"a"</code> and <code>[0]</code> count as true. Measured with <code>bool()</code>: <code>False False False True True</code>. Dart does not do this (an <code>if</code> needs a real bool), so be careful. Dart comparison: our judgment.</p>
+<p class="src">Source: <a href="https://docs.python.org/3/tutorial/controlflow.html">The Python Tutorial, 4. More Control Flow Tools</a>.</p>
+
+<h2>3 · for walks through items</h2>
+<div class="two">
+<div><b>Dart</b><pre><code>for (var i = 1; i < 5; i++) {
+  total += i;
+}
+for (var h in habits) {
+  print(h);
+}</code></pre></div>
+<div><b>Python</b><pre><code>for i in range(1, 5):
+    total += i
+
+for h in habits:
+    print(h)</code></pre></div>
+</div>
+<p>Python's <code>for</code> walks through the items of a sequence in order. There is no counter with <code>i++</code>. To count numbers, use <code>range()</code>; its end is not included (tutorial).</p>
+<table>
+<tr><th>Code</th><th>Result (measured)</th></tr>
+<tr><td><code>list(range(4))</code></td><td><code>[0, 1, 2, 3]</code></td></tr>
+<tr><td><code>list(range(1, 10, 3))</code></td><td><code>[1, 4, 7]</code> (start, end, step)</td></tr>
+<tr><td>sum of <code>range(1, 5)</code></td><td><code>10</code></td></tr>
+<tr><td><code>enumerate(["run", "read"], start=1)</code></td><td>pairs <code>1 run</code>, <code>2 read</code></td></tr>
+</table>
+
+<h2>4 · while, break, continue</h2>
+<pre><code>n = 1
+while n &lt; 20:
+    n *= 2
+print(n)             # 32
+
+for h in ["run", "read", "code"]:
+    if h == "read":
+        continue     # skip to the next item
+    print(h)         # run, code
+
+for i in range(10):
+    if i == 3:
+        break        # leave the loop
+print(i)             # 3</code></pre>
+<p><code>break</code> leaves the innermost loop; <code>continue</code> jumps to the next pass (tutorial). All outputs measured.</p>
+
+<h2>5 · Watch it run</h2>
+<div class="stepper">
+  <div id="sl"></div>
+  <div class="say" id="say">Press Next. Guess what changes before you press.</div>
+  <div class="mem" id="mem"></div>
+  <div class="out" id="out"></div>
+  <p><button class="b" id="prev">Back</button><button class="b" id="next">Next</button></p>
+</div>
+<p class="src">Our simplified model. Printed lines are the real output of this program (measured).</p>
+
+<h2>6 · Your turn</h2>
+<p>Open <code>projects/flow/flow.py</code> in the repo. It has six TODO comments. Guess before you run. Then run:</p>
+<pre><code>python3 projects/flow/flow.py</code></pre>
+<p>Compare with Go lesson 0005: it is the same three ideas (loop, if, choose one branch). Notice what is different.</p>
+
+<h2>7 · Check yourself</h2>
+<div id="quiz"></div>
+<p id="score"></p>
+<p>Tell me your score and which TODO was hardest.</p>
+
+<h2>Glossary</h2>
+<table>
+<tr><td><b>Block</b></td><td>Lines under a colon, all indented the same. Dart: code inside braces.</td></tr>
+<tr><td><b>elif</b></td><td>"Else if". Another check after an <code>if</code>.</td></tr>
+<tr><td><b>range()</b></td><td>Makes a row of numbers. The end is not included.</td></tr>
+<tr><td><b>Truthiness</b></td><td>Whether a value counts as true in an <code>if</code>. 0, "", [] are false.</td></tr>
+<tr><td><b>break / continue</b></td><td>Leave the loop / jump to the next pass.</td></tr>
+</table>
+<p class="src">Evidence: language claims are from The Python Tutorial (linked); outputs and errors measured with Python 3.12.7; Dart comparisons are our judgment.</p>
+</main>
+<script>
+const code=['total = 0','for i in range(1, 5):','    total += i','print(total)','n = 1','while n < 20:','    n *= 2','print(n)'];
+const V=(o)=>Object.entries(o).map(([k,v])=>[[k],String(v),'int']);
+const S=[
+ {l:0,say:'total points to 0.',m:V({total:0}),o:[]},
+ {l:1,say:'range(1, 5) gives 1, 2, 3, 4. The end, 5, is not included. i takes the first value: 1.',m:V({total:0,i:1}),o:[]},
+ {l:2,say:'total becomes 0 + 1 = 1.',m:V({total:1,i:1}),o:[]},
+ {l:1,say:'Next item: i is 2.',m:V({total:1,i:2}),o:[]},
+ {l:2,say:'total is 1 + 2 = 3. (Then i = 3 gives 6, and i = 4 gives 10.)',m:V({total:3,i:2}),o:[]},
+ {l:3,say:'The loop is done. total is 10.',m:V({total:10,i:4}),o:['10']},
+ {l:4,say:'n starts at 1.',m:V({total:10,i:4,n:1}),o:['10']},
+ {l:5,say:'while checks n < 20 before each pass. 1 < 20 is true, so the block runs. The block doubles n: 2, 4, 8, 16, 32.',m:V({total:10,i:4,n:16}),o:['10']},
+ {l:6,say:'n is 16: 16 < 20 is true, so n *= 2 makes 32. Then 32 < 20 is false and the loop ends.',m:V({total:10,i:4,n:32}),o:['10']},
+ {l:7,say:'Prints 32.',m:V({total:10,i:4,n:32}),o:['10','32']}
+];
+let i=-1;const sl=document.getElementById('sl'),say=document.getElementById('say'),mem=document.getElementById('mem'),out=document.getElementById('out');
+code.forEach(c=>{const d=document.createElement('span');d.className='sl';d.textContent=c;sl.appendChild(d)});
+function draw(){const L=sl.children;for(let k=0;k<L.length;k++)L[k].classList.toggle('on',i>=0&&S[i].l===k);
+ mem.innerHTML='';if(i>=0){S[i].m.forEach(([n,v,t])=>{const e=document.createElement('div');e.className='obj';const nm=document.createElement('div');nm.className='names';nm.textContent=n.join(', ')+' →';e.appendChild(nm);e.appendChild(document.createTextNode(v));const s=document.createElement('small');s.textContent=t;e.appendChild(s);mem.appendChild(e)})}
+ out.textContent=i>=0?S[i].o.join('\n'):'';say.textContent=i>=0?S[i].say:'Press Next. Guess what changes before you press.';
+ document.getElementById('prev').disabled=i<0;document.getElementById('next').disabled=i>=S.length-1}
+document.getElementById('next').onclick=()=>{if(i<S.length-1){i++;draw()}};
+document.getElementById('prev').onclick=()=>{if(i>=0){i--;draw()}};draw();
+
+const Q=[
+ {q:'What opens a block in Python?',o:['a { brace','a : colon','a ( paren','the then word'],a:1,w:'A colon opens a block; indentation shows which lines are inside (tutorial examples, measured error without indent).'},
+ {q:'What is list(range(4))?',o:['[1, 2, 3, 4]','[0, 1, 2, 3]','[0, 1, 2, 3, 4]','[1, 2, 3]'],a:1,w:'range starts at 0 by default and the end is not included (measured).'},
+ {q:'What does for i in range(1, 5): total += i give, from total = 0?',o:['15','10','4','5'],a:1,w:'i takes 1, 2, 3, 4. The sum is 10 (measured).'},
+ {q:'Which statement jumps to the next pass of a loop?',o:['break','skip','continue','next'],a:2,w:'continue skips to the next iteration. break leaves the loop (tutorial).'},
+ {q:'Which value counts as false in an if?',o:['"a"','[0]','5','[]'],a:3,w:'An empty list is false. "a", [0] and 5 are true (measured with bool()).'}
+];
+let got=0,dn=0;const qz=document.getElementById('quiz'),sc=document.getElementById('score');
+Q.forEach((it,qi)=>{const d=document.createElement('div');d.className='q';const p=document.createElement('p');p.textContent=(qi+1)+'. '+it.q;d.appendChild(p);
+ it.o.forEach((t,oi)=>{const b=document.createElement('button');b.className='opt';b.textContent=t;
+  b.onclick=()=>{if(d.classList.contains('done'))return;d.classList.add('done');dn++;
+   if(oi===it.a){got++;b.classList.add('right')}else{b.classList.add('wrong');d.querySelectorAll('.opt')[it.a].classList.add('right')}
+   sc.textContent=dn===Q.length?('Score: '+got+' of '+Q.length):('Answered '+dn+' of '+Q.length)};d.appendChild(b)});
+ const w=document.createElement('div');w.className='why';w.textContent=it.w;d.appendChild(w);qz.appendChild(d)});
+</script>
+</body>
+</html>
