@@ -2,7 +2,7 @@
 
 Stage 1: Python language (about 21 lessons, from the official Python Tutorial)
 - [x] l1 Variables, numbers, strings  (lesson 0001)
-- [ ] l2 Lists and dicts  (lesson 0002)
+- [x] l2 Lists and dicts  (lesson 0002)
 - [ ] l2b Tuples and sets
 - [ ] l3 Control flow: if, for, while  (lesson 0003)
 - [ ] l3b match statement
