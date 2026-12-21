@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python 0001 · Variables, numbers and strings</title>
+<meta name="claude:search" content="A short lesson for a Dart developer on Python variables, numbers and strings. Side-by-side Dart and Python code, measured output, a step-by-step variable stepper, and a multiple-choice quiz. First lesson of a Python backend course.">
+<style>
+  :root{--bg:#fafaf7;--fg:#1d1d1b;--mut:#6b6b66;--card:#fff;--line:#e3e1d8;--acc:#0b5d63;--ok:#1e7a45;--bad:#b3261e;--hl:#fff3b0}
+  @media(prefers-color-scheme:dark){:root{--bg:#161614;--fg:#ecebe4;--mut:#9a9990;--card:#1f1f1c;--line:#34332e;--acc:#6fd0d8;--ok:#5fcf8a;--bad:#ff8a80;--hl:#4a4310}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 18px 80px}
+  h1{font-size:28px;line-height:1.2;margin:.2em 0}
+  h2{font-size:21px;margin:1.8em 0 .4em}
+  .meta,.src{color:var(--mut);font-size:13px}
+  .win{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);padding:10px 14px;border-radius:8px;margin:16px 0}
+  code,pre{font:14px/1.5 ui-monospace,Menlo,monospace}
+  pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;margin:8px 0}
+  code{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+  pre code{border:0;padding:0;background:none}
+  a{color:var(--acc)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:620px){.two{grid-template-columns:1fr}}
+  .two b{font-size:13px;color:var(--mut)}
+  table{border-collapse:collapse;width:100%;font-size:15px}
+  td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  .stepper{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px}
+  .sl{display:block;white-space:pre;font:13px/1.6 ui-monospace,Menlo,monospace;padding:1px 8px;border-left:3px solid transparent}
+  .sl.on{background:var(--hl);border-left-color:var(--acc)}
+  .mem{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;min-height:50px}
+  .var{border:2px solid var(--acc);border-radius:6px;padding:4px 10px;font:13px ui-monospace,Menlo,monospace;background:var(--bg)}
+  .var small{display:block;color:var(--mut);font-size:11px}
+  .out{margin-top:8px;background:#111;color:#9f9;border-radius:6px;padding:6px 10px;font:13px/1.5 ui-monospace,Menlo,monospace;min-height:34px;white-space:pre}
+  .say{font-size:14px;color:var(--mut);margin:6px 0;min-height:42px}
+  button.b{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer;margin-right:6px}
+  button.b:disabled{opacity:.4}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:12px 0}
+  .q p{margin:.2em 0 .6em;font-weight:600}
+  .opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:6px 0;font:inherit;font-size:15px;cursor:pointer}
+  .opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--bg))}
+  .opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--bg))}
+  .why{display:none;font-size:14px;color:var(--mut);margin-top:6px}
+  .q.done .why{display:block}
+  #score{font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<div class="meta">Python lesson 0001 · Stage 1 Python language · about 15 minutes</div>
+<h1>Variables, numbers and strings</h1>
+<p>You know Dart. Most of this will feel familiar. The differences are small but they matter.</p>
+<div class="win"><b>Today's win:</b> you can make variables, do maths, build text, and read the three most common beginner errors.</div>
+
+<h2>1 · Variables: no type word, no semicolon</h2>
+<div class="two">
+<div><b>Dart</b><pre><code>var width = 20;
+var height = 5 * 9;
+print(width * height);</code></pre></div>
+<div><b>Python</b><pre><code>width = 20
+height = 5 * 9
+print(width * height)</code></pre></div>
+</div>
+<p>The Python Tutorial shows this same example: <code>width = 20</code>, <code>height = 5 * 9</code>, and <code>width * height</code> gives 900. You make a variable by assigning it. There is no <code>var</code>.</p>
+<p>You can also give one value to several names: <code>a = b = 0</code>.</p>
+<p class="src">Source: <a href="https://docs.python.org/3/tutorial/introduction.html">The Python Tutorial, 3. An Informal Introduction to Python</a>. Output below is measured with Python 3.12.7 on your Mac.</p>
+
+<h2>2 · Numbers: three division signs</h2>
+<table>
+<tr><th>Code</th><th>Result</th><th>Meaning</th></tr>
+<tr><td><code>7 / 2</code></td><td>3.5</td><td>true division, always a float</td></tr>
+<tr><td><code>7 // 2</code></td><td>3</td><td>floor division (like Dart <code>~/</code>)</td></tr>
+<tr><td><code>7 % 2</code></td><td>1</td><td>remainder</td></tr>
+<tr><td><code>2 ** 10</code></td><td>1024</td><td>power (Dart has no operator for it)</td></tr>
+</table>
+<p class="src">The tutorial says <code>/</code> always returns a float. The Dart comparison is our judgment. All results measured.</p>
+
+<h2>3 · The type lives in the value</h2>
+<pre><code>x = 5
+x = "five"        # allowed
+print(x, type(x)) # five &lt;class 'str'&gt;</code></pre>
+<p>In Python the <i>value</i> has a type, the name does not. A name can point to a number, then to text. Measured types: <code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>. (Later, "type hints" will add checks. Not today.)</p>
+
+<h2>4 · Strings</h2>
+<pre><code>name = "Pulse"
+print(f"Hello, {name}! {width} x {height} = {width * height}")
+# Hello, Pulse! 20 x 45 = 900
+print("ab" + "cd", "ab" * 3)   # abcd ababab
+s = "python"
+print(s[0], s[-1], s[0:2], len(s))  # p n py 6</code></pre>
+<ul>
+<li>Single or double quotes give the same result (tutorial).</li>
+<li><code>f"...{expression}..."</code> is the Python twin of Dart's <code>"...${expression}..."</code>.</li>
+<li><code>s[-1]</code> is the last letter. <code>s[0:2]</code> is a slice: from 0 up to, not including, 2.</li>
+<li>Strings cannot be changed. The tutorial calls them immutable.</li>
+</ul>
+
+<h2>5 · Break it on purpose: three errors</h2>
+<p>These are measured on Python 3.12.7. Read them. You will see them often.</p>
+<pre><code>s[0] = "J"
+TypeError: 'str' object does not support item assignment
+
+print(undefined_name)
+NameError: name 'undefined_name' is not defined
+
+print("age: " + 5)
+TypeError: can only concatenate str (not "int") to str</code></pre>
+<p>Tip: Python reads the last line of an error first. It tells you the kind and the reason.</p>
+
+<h2>6 · Watch it run</h2>
+<div class="stepper">
+  <div id="sl"></div>
+  <div class="say" id="say">Press Next. Guess what changes before you press.</div>
+  <div class="mem" id="mem"></div>
+  <div class="out" id="out"></div>
+  <p><button class="b" id="prev">Back</button><button class="b" id="next">Next</button></p>
+</div>
+<p class="src">Our simplified model: a name points to a value. The printed lines are the real output (measured).</p>
+
+<h2>7 · Your turn</h2>
+<p>Open <code>projects/vars/vars.py</code> in the repo. It has five TODO comments. Before you run each part, write a guess. Then run:</p>
+<pre><code>python3 projects/vars/vars.py</code></pre>
+<p>Python 3.12.7 is installed on your Mac (measured).</p>
+
+<h2>8 · Check yourself</h2>
+<div id="quiz"></div>
+<p id="score"></p>
+<p>Tell me your score (for example "5 of 5") and which TODO was hardest.</p>
+
+<h2>Glossary</h2>
+<table>
+<tr><td><b>Assignment</b></td><td><code>name = value</code>. Makes or changes a variable. Dart twin: <code>var x = 1;</code></td></tr>
+<tr><td><b>Floor division</b></td><td><code>//</code>. Divides and rounds down. Dart: <code>~/</code></td></tr>
+<tr><td><b>f-string</b></td><td>Text with <code>{...}</code> holes: <code>f"Hi {name}"</code>. Dart: string interpolation.</td></tr>
+<tr><td><b>Immutable</b></td><td>Cannot be changed after it is made. Python strings are immutable.</td></tr>
+<tr><td><b>Slice</b></td><td><code>s[0:2]</code>. A part of a string, from the start up to (not including) the end.</td></tr>
+</table>
+<p class="src">Evidence: language claims are from The Python Tutorial (linked) or measured with Python 3.12.7. Dart comparisons are our judgment.</p>
+</main>
+<script>
+const code=['width = 20','height = 5 * 9','print(width * height)','print(7 / 2, 7 // 2, 7 % 2)','x = 5','x = "five"','print(x, type(x))','s = "python"','print(s[0], s[-1], s[0:2], len(s))'];
+const S=[
+ {l:0,say:'width points to the value 20.',v:{width:['int',20]},o:[]},
+ {l:1,say:'5 * 9 is 45. height points to 45.',v:{width:['int',20],height:['int',45]},o:[]},
+ {l:2,say:'20 * 45 = 900. print shows it.',v:{width:['int',20],height:['int',45]},o:['900']},
+ {l:3,say:'/ gives a float (3.5). // rounds down (3). % is the remainder (1).',v:{width:['int',20],height:['int',45]},o:['900','3.5 3 1']},
+ {l:4,say:'x points to 5, an int.',v:{width:['int',20],height:['int',45],x:['int',5]},o:['900','3.5 3 1']},
+ {l:5,say:'x now points to "five", a str. The name did not have a type, so this is allowed.',v:{width:['int',20],height:['int',45],x:['str','"five"']},o:['900','3.5 3 1']},
+ {l:6,say:'type(x) is the type of the value x points to now.',v:{width:['int',20],height:['int',45],x:['str','"five"']},o:['900','3.5 3 1',"five <class 'str'>"]},
+ {l:7,say:'s points to the string "python".',v:{width:['int',20],height:['int',45],x:['str','"five"'],s:['str','"python"']},o:['900','3.5 3 1',"five <class 'str'>"]},
+ {l:8,say:'s[0] is p, s[-1] is n (last), s[0:2] is py, len is 6.',v:{width:['int',20],height:['int',45],x:['str','"five"'],s:['str','"python"']},o:['900','3.5 3 1',"five <class 'str'>",'p n py 6']}
+];
+let i=-1;const sl=document.getElementById('sl'),say=document.getElementById('say'),mem=document.getElementById('mem'),out=document.getElementById('out');
+code.forEach((c,k)=>{const d=document.createElement('span');d.className='sl';d.textContent=c;sl.appendChild(d)});
+function draw(){const L=sl.children;for(let k=0;k<L.length;k++)L[k].classList.toggle('on',i>=0&&S[i].l===k);
+ mem.innerHTML='';if(i>=0){for(const[n,[t,v]]of Object.entries(S[i].v)){const e=document.createElement('div');e.className='var';e.innerHTML=n+' → '+String(v).replace(/</g,'&lt;')+'<small>'+t+'</small>';mem.appendChild(e)}}
+ out.textContent=i>=0?S[i].o.join('\n'):'';say.textContent=i>=0?S[i].say:'Press Next. Guess what changes before you press.';
+ document.getElementById('prev').disabled=i<0;document.getElementById('next').disabled=i>=S.length-1}
+document.getElementById('next').onclick=()=>{if(i<S.length-1){i++;draw()}};
+document.getElementById('prev').onclick=()=>{if(i>=0){i--;draw()}};draw();
+
+const Q=[
+ {q:'What does 7 // 2 give in Python?',o:['3.5','3','4','1'],a:1,w:'// is floor division: 3.5 rounded down is 3 (measured).'},
+ {q:'Which line makes a variable called total?',o:['var total = 0','total = 0','int total = 0','let total = 0'],a:1,w:'Python makes a variable by assigning it. There is no var or type word.'},
+ {q:'x = 5 and then x = "five". What happens?',o:['an error','x is now "five"','x stays 5','x is both'],a:1,w:'The value has the type, not the name, so x can point to a new value (measured).'},
+ {q:'What is s[-1] when s = "python"?',o:['p','y','n','error'],a:2,w:'Index -1 is the last character: n (measured).'},
+ {q:'"age: " + 5 raises which error?',o:['NameError','TypeError','SyntaxError','ValueError'],a:1,w:'TypeError: can only concatenate str (not "int") to str (measured).'}
+];
+let got=0,dn=0;const qz=document.getElementById('quiz'),sc=document.getElementById('score');
+Q.forEach((it,qi)=>{const d=document.createElement('div');d.className='q';const p=document.createElement('p');p.textContent=(qi+1)+'. '+it.q;d.appendChild(p);
+ it.o.forEach((t,oi)=>{const b=document.createElement('button');b.className='opt';b.textContent=t;
+  b.onclick=()=>{if(d.classList.contains('done'))return;d.classList.add('done');dn++;
+   if(oi===it.a){got++;b.classList.add('right')}else{b.classList.add('wrong');d.querySelectorAll('.opt')[it.a].classList.add('right')}
+   sc.textContent=dn===Q.length?('Score: '+got+' of '+Q.length):('Answered '+dn+' of '+Q.length)};d.appendChild(b)});
+ const w=document.createElement('div');w.className='why';w.textContent=it.w;d.appendChild(w);qz.appendChild(d)});
+</script>
+</body>
+</html>
