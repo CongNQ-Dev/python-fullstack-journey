@@ -1,7 +1,7 @@
 # Roadmap (rebuilt 2026-12-21)
 
 Stage 1: Python language (about 21 lessons, from the official Python Tutorial)
-- [ ] l1 Variables, numbers, strings  (lesson 0001)
+- [x] l1 Variables, numbers, strings  (lesson 0001)
 - [ ] l2 Lists and dicts  (lesson 0002)
 - [ ] l2b Tuples and sets
 - [ ] l3 Control flow: if, for, while  (lesson 0003)
