@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python 0002 · Lists and dicts</title>
+<meta name="claude:search" content="A short lesson for a Dart developer on Python lists and dicts: adding, removing, slicing, looping, and the shared-list trap. Side-by-side Dart and Python code, measured output, a step-by-step memory stepper, and a multiple-choice quiz. Second lesson of a Python backend course.">
+<style>
+  :root{--bg:#fafaf7;--fg:#1d1d1b;--mut:#6b6b66;--card:#fff;--line:#e3e1d8;--acc:#0b5d63;--ok:#1e7a45;--bad:#b3261e;--hl:#fff3b0}
+  @media(prefers-color-scheme:dark){:root{--bg:#161614;--fg:#ecebe4;--mut:#9a9990;--card:#1f1f1c;--line:#34332e;--acc:#6fd0d8;--ok:#5fcf8a;--bad:#ff8a80;--hl:#4a4310}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 18px 80px}
+  h1{font-size:28px;line-height:1.2;margin:.2em 0}
+  h2{font-size:21px;margin:1.8em 0 .4em}
+  .meta,.src{color:var(--mut);font-size:13px}
+  .win{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);padding:10px 14px;border-radius:8px;margin:16px 0}
+  code,pre{font:14px/1.5 ui-monospace,Menlo,monospace}
+  pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;margin:8px 0}
+  code{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+  pre code{border:0;padding:0;background:none}
+  a{color:var(--acc)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:620px){.two{grid-template-columns:1fr}}
+  .two b{font-size:13px;color:var(--mut)}
+  table{border-collapse:collapse;width:100%;font-size:15px}
+  td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  .stepper{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px}
+  .sl{display:block;white-space:pre;font:13px/1.6 ui-monospace,Menlo,monospace;padding:1px 8px;border-left:3px solid transparent}
+  .sl.on{background:var(--hl);border-left-color:var(--acc)}
+  .mem{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;min-height:64px}
+  .obj{border:2px solid var(--acc);border-radius:6px;padding:4px 10px;font:13px ui-monospace,Menlo,monospace;background:var(--bg)}
+  .obj small{display:block;color:var(--mut);font-size:11px}
+  .names{font:13px ui-monospace,Menlo,monospace;color:var(--acc);margin-bottom:2px}
+  .out{margin-top:8px;background:#111;color:#9f9;border-radius:6px;padding:6px 10px;font:13px/1.5 ui-monospace,Menlo,monospace;min-height:34px;white-space:pre}
+  .say{font-size:14px;color:var(--mut);margin:6px 0;min-height:42px}
+  button.b{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer;margin-right:6px}
+  button.b:disabled{opacity:.4}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:12px 0}
+  .q p{margin:.2em 0 .6em;font-weight:600}
+  .opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:6px 0;font:inherit;font-size:15px;cursor:pointer}
+  .opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--bg))}
+  .opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--bg))}
+  .why{display:none;font-size:14px;color:var(--mut);margin-top:6px}
+  .q.done .why{display:block}
+  #score{font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<div class="meta">Python lesson 0002 · Stage 1 Python language · about 15 minutes</div>
+<h1>Lists and dicts</h1>
+<p>These two types hold most of the data in a Python backend. A list is an ordered row. A dict is a set of named slots.</p>
+<div class="win"><b>Today's win:</b> you can change lists and dicts, read from them safely, and avoid the "shared list" trap.</div>
+
+<h2>1 · Lists</h2>
+<div class="two">
+<div><b>Dart</b><pre><code>var habits = ['run', 'read', 'code'];
+habits.add('sleep');
+print(habits.length);
+print(habits.last);</code></pre></div>
+<div><b>Python</b><pre><code>habits = ["run", "read", "code"]
+habits.append("sleep")
+print(len(habits))
+print(habits[-1])</code></pre></div>
+</div>
+<p>A Python list is written with square brackets, like Dart. Differences: <code>append</code> instead of <code>add</code>, <code>len(x)</code> instead of <code>x.length</code>, and a negative index counts from the end.</p>
+<table>
+<tr><th>Code</th><th>Result (measured)</th></tr>
+<tr><td><code>habits.insert(1, "swim")</code></td><td><code>['run', 'swim', 'read', 'code', 'sleep']</code></td></tr>
+<tr><td><code>habits.remove("read")</code></td><td><code>['run', 'swim', 'code', 'sleep']</code></td></tr>
+<tr><td><code>habits.pop()</code></td><td>returns <code>'sleep'</code>; list is <code>['run', 'swim', 'code']</code></td></tr>
+<tr><td><code>habits[1:3]</code></td><td><code>['swim', 'code']</code> (slice, end not included)</td></tr>
+<tr><td><code>"run" in habits</code></td><td><code>True</code></td></tr>
+<tr><td><code>habits[10]</code></td><td><code>IndexError: list index out of range</code></td></tr>
+</table>
+<p>The Python Tutorial lists these methods (<code>append</code>, <code>insert</code>, <code>remove</code>, <code>pop</code>, <code>sort</code>, and more) in its data structures chapter. The Dart comparison is our judgment.</p>
+<p class="src">Source: <a href="https://docs.python.org/3/tutorial/datastructures.html">The Python Tutorial, 5. Data Structures</a>. Output measured with Python 3.12.7.</p>
+
+<h2>2 · sorted() and .sort()</h2>
+<pre><code>nums = [3, 1, 2]
+print(sorted(nums), nums)   # [1, 2, 3] [3, 1, 2]   new list, nums unchanged
+nums.sort()
+print(nums)                 # [1, 2, 3]             nums changed in place</code></pre>
+<p>The tutorial says <code>list.sort()</code> sorts the list in place and takes the same arguments as <code>sorted()</code>. Rule of thumb (our judgment): a function that returns a new value leaves the original alone; a method that returns <code>None</code> changed the original.</p>
+
+<h2>3 · The shared-list trap</h2>
+<pre><code>a = [1, 2]
+b = a          # NOT a copy: b is a second name for the same list
+b.append(3)
+print(a, b)    # [1, 2, 3] [1, 2, 3]
+
+c = a.copy()   # a real copy
+c.append(4)
+print(a, c)    # [1, 2, 3] [1, 2, 3, 4]</code></pre>
+<p>In lesson 0001 a name pointed to a value. Here two names point to the <i>same</i> list. Change it through one name and the other name sees the change. In Dart, <code>var b = a;</code> on a list does the same thing (our judgment). Use <code>.copy()</code> when you want a separate list.</p>
+
+<h2>4 · Dicts</h2>
+<div class="two">
+<div><b>Dart (Map)</b><pre><code>var h = {'name': 'run', 'streak': 3};
+h['streak'] = 4;
+h['done'] = true;
+for (var e in h.entries) {
+  print('${e.key} ${e.value}');
+}</code></pre></div>
+<div><b>Python (dict)</b><pre><code>h = {"name": "run", "streak": 3}
+h["streak"] = 4
+h["done"] = True
+for k, v in h.items():
+    print(k, v)</code></pre></div>
+</div>
+<p>A dict holds key-value pairs, and the keys are unique (tutorial). Measured results:</p>
+<table>
+<tr><th>Code</th><th>Result</th></tr>
+<tr><td><code>h</code> after the two changes</td><td><code>{'name': 'run', 'streak': 4, 'done': True}</code></td></tr>
+<tr><td><code>h.get("missing")</code></td><td><code>None</code></td></tr>
+<tr><td><code>h.get("missing", 0)</code></td><td><code>0</code></td></tr>
+<tr><td><code>h["missing"]</code></td><td><code>KeyError: 'missing'</code></td></tr>
+<tr><td><code>"name" in h</code></td><td><code>True</code> (checks keys)</td></tr>
+<tr><td><code>del h["done"]</code></td><td>key removed</td></tr>
+</table>
+<p>Use <code>h[key]</code> when the key must exist (a missing key is a bug, so you want the error). Use <code>h.get(key, default)</code> when it may be missing. Our judgment.</p>
+<p>A backend often holds a list of dicts, like rows from a database: <code>users = [{"name": "An", "streak": 5}, {"name": "Binh", "streak": 2}]</code>.</p>
+
+<h2>5 · Watch it run</h2>
+<div class="stepper">
+  <div id="sl"></div>
+  <div class="say" id="say">Press Next. Guess what changes before you press.</div>
+  <div class="mem" id="mem"></div>
+  <div class="out" id="out"></div>
+  <p><button class="b" id="prev">Back</button><button class="b" id="next">Next</button></p>
+</div>
+<p class="src">Our simplified model: boxes are objects, names point to them. Printed lines are the real output (measured).</p>
+
+<h2>6 · Your turn</h2>
+<p>Open <code>projects/lists_dicts/habits.py</code> in the repo. It has seven TODO comments. Guess before you run each part. Then run:</p>
+<pre><code>python3 projects/lists_dicts/habits.py</code></pre>
+<p>TODO 3 is the trap. Predict the result before you run it.</p>
+
+<h2>7 · Check yourself</h2>
+<div id="quiz"></div>
+<p id="score"></p>
+<p>Tell me your score and which TODO was hardest.</p>
+
+<h2>Glossary</h2>
+<table>
+<tr><td><b>List</b></td><td>An ordered row of values you can change. Dart: <code>List</code>.</td></tr>
+<tr><td><b>Dict</b></td><td>Key-value pairs with unique keys. Dart: <code>Map</code>.</td></tr>
+<tr><td><b>Index</b></td><td>The position in a list. Starts at 0. -1 is the last.</td></tr>
+<tr><td><b>In place</b></td><td>Changing the existing object, not making a new one.</td></tr>
+<tr><td><b>Alias</b></td><td>Two names for the same object (<code>b = a</code>).</td></tr>
+<tr><td><b>KeyError / IndexError</b></td><td>Errors for a missing dict key / a list position that does not exist.</td></tr>
+</table>
+<p class="src">Evidence: method names and dict facts are from The Python Tutorial (linked); all outputs measured with Python 3.12.7; Dart comparisons and rules of thumb are our judgment.</p>
+</main>
+<script>
+const code=['a = [1, 2]','b = a','b.append(3)','print(a, b)','c = a.copy()','c.append(4)','print(a, c)','h = {"name": "run", "streak": 3}','h["streak"] = 4','print(h.get("missing", 0))'];
+const L1='[1, 2]',L2='[1, 2, 3]',L3='[1, 2, 3, 4]',D1='{name: run, streak: 3}',D2='{name: run, streak: 4}';
+const S=[
+ {l:0,say:'One list object is made. The name a points to it.',m:[[['a'],L1,'list']],o:[]},
+ {l:1,say:'b = a does NOT copy. b is a second name for the same list.',m:[[['a','b'],L1,'list']],o:[]},
+ {l:2,say:'append changes the one list. Both names see it.',m:[[['a','b'],L2,'list']],o:[]},
+ {l:3,say:'Both names show the same list.',m:[[['a','b'],L2,'list']],o:['[1, 2, 3] [1, 2, 3]']},
+ {l:4,say:'.copy() makes a new, separate list. c points to the copy.',m:[[['a','b'],L2,'list'],[['c'],L2,'list (copy)']],o:['[1, 2, 3] [1, 2, 3]']},
+ {l:5,say:'append on c changes only the copy.',m:[[['a','b'],L2,'list'],[['c'],L3,'list (copy)']],o:['[1, 2, 3] [1, 2, 3]']},
+ {l:6,say:'a is unchanged. c has the extra 4.',m:[[['a','b'],L2,'list'],[['c'],L3,'list (copy)']],o:['[1, 2, 3] [1, 2, 3]','[1, 2, 3] [1, 2, 3, 4]']},
+ {l:7,say:'A dict object is made. h points to it.',m:[[['a','b'],L2,'list'],[['c'],L3,'list (copy)'],[['h'],D1,'dict']],o:['[1, 2, 3] [1, 2, 3]','[1, 2, 3] [1, 2, 3, 4]']},
+ {l:8,say:'Assigning to an existing key replaces its value.',m:[[['a','b'],L2,'list'],[['c'],L3,'list (copy)'],[['h'],D2,'dict']],o:['[1, 2, 3] [1, 2, 3]','[1, 2, 3] [1, 2, 3, 4]']},
+ {l:9,say:'"missing" is not a key, so get returns the default 0. h["missing"] would raise KeyError.',m:[[['a','b'],L2,'list'],[['c'],L3,'list (copy)'],[['h'],D2,'dict']],o:['[1, 2, 3] [1, 2, 3]','[1, 2, 3] [1, 2, 3, 4]','0']}
+];
+let i=-1;const sl=document.getElementById('sl'),say=document.getElementById('say'),mem=document.getElementById('mem'),out=document.getElementById('out');
+code.forEach(c=>{const d=document.createElement('span');d.className='sl';d.textContent=c;sl.appendChild(d)});
+function draw(){const L=sl.children;for(let k=0;k<L.length;k++)L[k].classList.toggle('on',i>=0&&S[i].l===k);
+ mem.innerHTML='';if(i>=0){S[i].m.forEach(([n,v,t])=>{const e=document.createElement('div');e.className='obj';const nm=document.createElement('div');nm.className='names';nm.textContent=n.join(', ')+' →';e.appendChild(nm);e.appendChild(document.createTextNode(v));const s=document.createElement('small');s.textContent=t;e.appendChild(s);mem.appendChild(e)})}
+ out.textContent=i>=0?S[i].o.join('\n'):'';say.textContent=i>=0?S[i].say:'Press Next. Guess what changes before you press.';
+ document.getElementById('prev').disabled=i<0;document.getElementById('next').disabled=i>=S.length-1}
+document.getElementById('next').onclick=()=>{if(i<S.length-1){i++;draw()}};
+document.getElementById('prev').onclick=()=>{if(i>=0){i--;draw()}};draw();
+
+const Q=[
+ {q:'Which call adds "x" to the end of a list called items?',o:['items.add("x")','items.push("x")','items.append("x")','items.insert("x")'],a:2,w:'The Python list method is append (tutorial).'},
+ {q:'a = [1, 2]; b = a; b.append(3). What is a?',o:['[1, 2]','[1, 2, 3]','[3]','an error'],a:1,w:'b = a makes a second name for the same list, so a changes too (measured).'},
+ {q:'Which makes a separate copy of the list a?',o:['b = a','b = a.copy()','b = a[0]','b = len(a)'],a:1,w:'.copy() builds a new list. b = a only adds a name (measured).'},
+ {q:'h = {"streak": 3}. What does h.get("done", 0) give?',o:['0','None','KeyError','3'],a:0,w:'The key is missing, so get returns the default you gave: 0 (measured).'},
+ {q:'What does h["done"] raise when the key is missing?',o:['IndexError','NameError','KeyError','None'],a:2,w:'A missing dict key raises KeyError (measured). A missing list position raises IndexError.'}
+];
+let got=0,dn=0;const qz=document.getElementById('quiz'),sc=document.getElementById('score');
+Q.forEach((it,qi)=>{const d=document.createElement('div');d.className='q';const p=document.createElement('p');p.textContent=(qi+1)+'. '+it.q;d.appendChild(p);
+ it.o.forEach((t,oi)=>{const b=document.createElement('button');b.className='opt';b.textContent=t;
+  b.onclick=()=>{if(d.classList.contains('done'))return;d.classList.add('done');dn++;
+   if(oi===it.a){got++;b.classList.add('right')}else{b.classList.add('wrong');d.querySelectorAll('.opt')[it.a].classList.add('right')}
+   sc.textContent=dn===Q.length?('Score: '+got+' of '+Q.length):('Answered '+dn+' of '+Q.length)};d.appendChild(b)});
+ const w=document.createElement('div');w.className='why';w.textContent=it.w;d.appendChild(w);qz.appendChild(d)});
+</script>
+</body>
+</html>
